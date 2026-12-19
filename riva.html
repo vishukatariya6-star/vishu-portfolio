@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riva | Vishu Katariya's AI guide</title>
+<meta name="description" content="Riva is a web guide to Vishu Katariya's portfolio. Ask about his experience, projects, skills and certificates in English or Hinglish.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2305070f'/><text x='32' y='44' font-size='34' text-anchor='middle' fill='%2322e4ff' font-family='Arial' font-weight='700'>V</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#05070f;--line:#1b2a4a;--text:#e6ecff;--muted:#8b97b8;--cyan:#22e4ff;--violet:#8a5cff;--pink:#ff3df0}
@@ -32,7 +35,7 @@ button{font:inherit;cursor:pointer;color:var(--cyan);background:transparent;bord
 button:hover,button.on{background:var(--cyan);color:#001018;box-shadow:0 0 22px rgba(34,228,255,.45)}
 .lang button{padding:7px 16px;font-size:14px}
 form{display:flex;gap:10px;width:100%;max-width:640px}
-input{flex:1;font:inherit;color:var(--text);background:#0b1020;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+input{flex:1;min-width:0;font:inherit;color:var(--text);background:#0b1020;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
 .note{color:var(--muted);font-size:13px;margin-top:18px;text-align:center;max-width:560px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -51,7 +54,7 @@ input{flex:1;font:inherit;color:var(--text);background:#0b1020;border:1px solid 
 </div>
 <div class="row" id="topics"></div>
 <form id="ask"><input id="q" placeholder="Ask about experience, projects, skills, certificates..." aria-label="Ask Riva"><button type="submit">Ask</button></form>
-<p class="note">I run in your browser using a built-in voice, so nothing is sent anywhere. I only know what is on Vishu's portfolio. To reach him directly, use the contact links on the main page.</p>
+<p class="note">I run in your browser using a built-in voice, so nothing is sent anywhere. My answers are pre-written from Vishu's portfolio, so I can only talk about him. The full Riva, built in Python with a Groq language model, runs on his own computer. To reach him directly, use the contact links on the main page.</p>
 
 <script>
 var T={
@@ -68,8 +71,8 @@ var T={
   en:"His main tools are SQL with MySQL, Excel and Google Sheets with pivot tables and XLOOKUP, and Google Apps Script for automation. He also uses Python with Pandas and NumPy for data cleaning, and Streamlit.",
   hi:"Unke main tools hain SQL, MySQL ke saath, Excel aur Google Sheets pivot tables aur XLOOKUP ke saath, aur automation ke liye Google Apps Script. Data cleaning ke liye woh Python, Pandas aur NumPy, aur Streamlit bhi use karte hain."},
  certs:{label:{en:'Certificates',hi:'Certificates'},
-  en:"He completed the Google Data Analytics Professional Certificate in November 2026. He also holds SQL certificates from HackerRank and Tutedude, an Excel course from Simplilearn, and took part in competitions at IIT Kharagpur and IIT Hyderabad.",
-  hi:"Unhone November 2026 mein Google Data Analytics Professional Certificate poora kiya. Unke paas HackerRank aur Tutedude ke SQL certificates, Simplilearn ka Excel course hai, aur unhone IIT Kharagpur aur IIT Hyderabad ke competitions mein hissa liya."},
+  en:"He completed the Google Data Analytics Professional Certificate in November 2026. He also holds SQL certificates from HackerRank and Tutedude, an Excel course from Simplilearn, and qualified in an Infosys Springboard financial modelling assessment with eighty-five percent. He took part in DataQuest at IIT Kharagpur and Pulse Quest at IIT Hyderabad.",
+  hi:"Unhone November 2026 mein Google Data Analytics Professional Certificate poora kiya. Unke paas HackerRank aur Tutedude ke SQL certificates, Simplilearn ka Excel course hai, aur Infosys Springboard ke financial modelling assessment mein unhone pacchasi percent ke saath qualify kiya. Unhone IIT Kharagpur ke DataQuest aur IIT Hyderabad ke Pulse Quest mein hissa liya."},
  edu:{label:{en:'Education',hi:'Education'},
   en:"Vishu completed an M.Sc. in Information Technology at Motherhood University, Roorkee, in 2026, and a B.Sc. in Physics, Chemistry and Mathematics from Sunrise University, Alwar, in 2024.",
   hi:"Vishu ne 2026 mein Motherhood University, Roorkee se M.Sc. Information Technology poori ki, aur 2024 mein Sunrise University, Alwar se B.Sc. Physics, Chemistry aur Mathematics ki."},
@@ -77,7 +80,15 @@ var T={
   en:"You can email Vishu at vishukatariya6 at gmail dot com, or message him on LinkedIn. His resume is on the main page. Go back and press Download resume.",
   hi:"Aap Vishu ko vishukatariya6 at gmail dot com par email kar sakte hain, ya LinkedIn par message kar sakte hain. Unka resume main page par hai. Wapas jaakar Download resume dabaiye."}
 };
-var KEYS={exp:['experience','work','job','mizzeniq','kaam'],proj:['project','riva','built','banaya'],skills:['skill','tool','sql','excel','python','tech'],certs:['certif','course','google','badge'],edu:['education','study','degree','college','university','padhai'],hire:['contact','email','hire','resume','reach','linkedin','mail'],intro:['who','about','intro','vishu','tell','batao','kaun']};
+var KEYS={
+ exp:['experience','work','job','mizzeniq','kaam','intern','company','naukri'],
+ proj:['project','riva','built','banaya','automation','dashboard','rumour'],
+ skills:['skill','tool','sql','excel','python','sheets','apps script','pandas','mysql','xlookup','tech','stack'],
+ certs:['certif','course','google','coursera','hackerrank','tutedude','simplilearn','infosys','iit','badge','credly','sql'],
+ edu:['education','study','degree','college','university','padhai','msc','m.sc','bsc','cgpa'],
+ hire:['contact','email','hire','resume','cv','reach','linkedin','mail'],
+ intro:['who','about','intro','vishu','tell','batao','kaun','hello','namaste']
+};
 var lang='en',say=document.getElementById('say'),orb=document.getElementById('orb'),box=document.getElementById('topics'),voices=[];
 function loadV(){voices=speechSynthesis.getVoices()}
 if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
@@ -95,7 +106,7 @@ function speak(text){
   u.rate=.96;u.pitch=1.05;
   u.onstart=function(){orb.classList.add('talking')};
   u.onend=u.onerror=function(){orb.classList.remove('talking')};
-  speechSynthesis.speak(u);
+  setTimeout(function(){speechSynthesis.speak(u)},80);
 }
 function topic(k){speak(T[k][lang])}
 function draw(){
@@ -109,8 +120,12 @@ function setLang(l){lang=l;document.getElementById('l-en').classList.toggle('on'
 document.getElementById('l-en').onclick=function(){setLang('en')};
 document.getElementById('l-hi').onclick=function(){setLang('hi')};
 document.getElementById('ask').onsubmit=function(e){
-  e.preventDefault();var q=document.getElementById('q').value.toLowerCase(),hit=null;
-  Object.keys(KEYS).forEach(function(k){if(!hit&&KEYS[k].some(function(w){return q.indexOf(w)>-1}))hit=k});
+  e.preventDefault();
+  var q=document.getElementById('q').value.toLowerCase(),hit=null,top=0;
+  Object.keys(KEYS).forEach(function(k){
+    var s=0;KEYS[k].forEach(function(w){if(q.indexOf(w)>-1)s++});
+    if(s>top){top=s;hit=k}
+  });
   if(hit){topic(hit)}else{speak(lang==='hi'?"Mujhe sirf Vishu ke portfolio ke baare mein pata hai. Experience, projects, skills, certificates ya contact ke baare mein puchiye.":"I only know what is on Vishu's portfolio. Ask me about his experience, projects, skills, certificates or how to contact him.")}
 };
 draw();
