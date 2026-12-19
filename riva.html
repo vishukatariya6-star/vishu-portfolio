@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riva | Vishu Katariya's AI guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070f;--line:#1b2a4a;--text:#e6ecff;--muted:#8b97b8;--cyan:#22e4ff;--violet:#8a5cff;--pink:#ff3df0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 20%,#141036,var(--bg) 60%);color:var(--text);font-family:'Manrope',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:24px 20px 40px}
+a{color:var(--cyan);text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+header{width:100%;max-width:760px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+h1{font-family:'Unbounded',sans-serif;font-size:clamp(22px,5vw,32px);margin:18px 0 4px;text-align:center}
+.sub{color:var(--muted);text-align:center;margin-bottom:20px}
+.orb{width:min(250px,64vw);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;margin:10px 0 26px;
+ background:radial-gradient(circle at 35% 30%,#7df3ff,var(--violet) 45%,#1a0b4d 80%);
+ box-shadow:0 0 70px rgba(138,92,255,.55),0 0 140px rgba(34,228,255,.25),inset 0 0 50px rgba(255,255,255,.12);animation:float 6s ease-in-out infinite}
+.orb::before,.orb::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(34,228,255,.45);animation:ring 3.2s linear infinite}
+.orb::after{inset:-36px;border-color:rgba(255,61,240,.35);animation-delay:1.6s}
+.wave{display:flex;gap:6px;align-items:center;height:64px}
+.wave u{width:6px;border-radius:4px;background:#fff;height:10px;transition:height .2s}
+.talking .wave u{animation:bar 1s ease-in-out infinite}
+.wave u:nth-child(2n){animation-delay:.15s}.wave u:nth-child(3n){animation-delay:.3s}.wave u:nth-child(4n){animation-delay:.45s}
+@keyframes bar{0%,100%{height:10px}50%{height:56px}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes ring{from{transform:scale(.92);opacity:.9}to{transform:scale(1.16);opacity:0}}
+.say{max-width:640px;min-height:96px;text-align:center;font-size:17px;line-height:1.6;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:rgba(11,16,32,.7)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0;max-width:680px}
+button{font:inherit;cursor:pointer;color:var(--cyan);background:transparent;border:1px solid var(--cyan);border-radius:10px;padding:10px 18px;font-weight:700;transition:.2s}
+button:hover,button.on{background:var(--cyan);color:#001018;box-shadow:0 0 22px rgba(34,228,255,.45)}
+.lang button{padding:7px 16px;font-size:14px}
+form{display:flex;gap:10px;width:100%;max-width:640px}
+input{flex:1;font:inherit;color:var(--text);background:#0b1020;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.note{color:var(--muted);font-size:13px;margin-top:18px;text-align:center;max-width:560px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><a href="index.html">&larr; Back to portfolio</a><span style="color:var(--muted)">Riva, web edition</span></header>
+<h1>Hi, I'm Riva</h1>
+<p class="sub">Vishu's AI guide. Press a button and I'll tell you about him.</p>
+
+<div class="orb" id="orb" role="img" aria-label="Riva orb"><div class="wave"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
+<div class="say" id="say" aria-live="polite">Choose English or Hinglish, then press "Introduce Vishu".</div>
+
+<div class="row lang" role="group" aria-label="Language">
+  <button id="l-en" class="on" type="button">English</button>
+  <button id="l-hi" type="button">Hinglish</button>
+</div>
+<div class="row" id="topics"></div>
+<form id="ask"><input id="q" placeholder="Ask about experience, projects, skills, certificates..." aria-label="Ask Riva"><button type="submit">Ask</button></form>
+<p class="note">I run in your browser using a built-in voice, so nothing is sent anywhere. I only know what is on Vishu's portfolio. To reach him directly, use the contact links on the main page.</p>
+
+<script>
+var T={
+ intro:{label:{en:'Introduce Vishu',hi:'Vishu ke baare mein batao'},
+  en:"Hi, I'm Riva, Vishu's AI assistant. Vishu Katariya is a Data Associate at MizzenIQ in Delhi. He has over eight months of experience building daily sales reports and dashboards for e-commerce brands. He works with SQL, Excel, Google Sheets, Apps Script and Python, and he is looking for a Data or MIS Analyst role.",
+  hi:"Namaste, main Riva hoon, Vishu ki AI assistant. Vishu Katariya Delhi mein MizzenIQ ke saath Data Associate hain. Unke paas aath mahine se zyada ka experience hai, jisme woh e-commerce brands ke liye daily sales reports aur dashboards banate hain. Woh SQL, Excel, Google Sheets, Apps Script aur Python use karte hain, aur abhi Data ya MIS Analyst role dhoondh rahe hain."},
+ exp:{label:{en:'Experience',hi:'Experience'},
+  en:"Vishu joined MizzenIQ as a Data Analyst Intern in April 2026 and became a full-time Data Associate in October 2026. He handles daily sales reporting for three to four brands, and built one brand's dashboards from scratch. Leadership uses them to plan the next day's sales. His reporting accuracy stayed above ninety-five percent.",
+  hi:"Vishu ne April 2026 mein MizzenIQ mein Data Analyst Intern ke roop mein join kiya aur October 2026 mein full-time Data Associate bane. Woh teen se chaar brands ki daily sales reporting sambhalte hain, aur ek brand ke dashboards unhone zero se banaye. Leadership un dashboards se agle din ka sales plan banati hai. Unki reporting accuracy ninety-five percent se upar rahi."},
+ proj:{label:{en:'Projects',hi:'Projects'},
+  en:"Vishu has five projects. A sales reporting automation in Apps Script that cut manual work by about forty percent. An e-commerce SQL analysis. Excel sales dashboards. A rumour detection system in Python. And me, Riva, his Hinglish voice assistant.",
+  hi:"Vishu ke paanch projects hain. Apps Script mein sales reporting automation, jisne manual kaam lagbhag chalis percent kam kiya. Ek e-commerce SQL analysis. Excel sales dashboards. Python mein rumour detection system. Aur main khud, Riva, unki Hinglish voice assistant."},
+ skills:{label:{en:'Skills',hi:'Skills'},
+  en:"His main tools are SQL with MySQL, Excel and Google Sheets with pivot tables and XLOOKUP, and Google Apps Script for automation. He also uses Python with Pandas and NumPy for data cleaning, and Streamlit.",
+  hi:"Unke main tools hain SQL, MySQL ke saath, Excel aur Google Sheets pivot tables aur XLOOKUP ke saath, aur automation ke liye Google Apps Script. Data cleaning ke liye woh Python, Pandas aur NumPy, aur Streamlit bhi use karte hain."},
+ certs:{label:{en:'Certificates',hi:'Certificates'},
+  en:"He completed the Google Data Analytics Professional Certificate in November 2026. He also holds SQL certificates from HackerRank and Tutedude, an Excel course from Simplilearn, and took part in competitions at IIT Kharagpur and IIT Hyderabad.",
+  hi:"Unhone November 2026 mein Google Data Analytics Professional Certificate poora kiya. Unke paas HackerRank aur Tutedude ke SQL certificates, Simplilearn ka Excel course hai, aur unhone IIT Kharagpur aur IIT Hyderabad ke competitions mein hissa liya."},
+ edu:{label:{en:'Education',hi:'Education'},
+  en:"Vishu completed an M.Sc. in Information Technology at Motherhood University, Roorkee, in 2026, and a B.Sc. in Physics, Chemistry and Mathematics from Sunrise University, Alwar, in 2024.",
+  hi:"Vishu ne 2026 mein Motherhood University, Roorkee se M.Sc. Information Technology poori ki, aur 2024 mein Sunrise University, Alwar se B.Sc. Physics, Chemistry aur Mathematics ki."},
+ hire:{label:{en:'Contact Vishu',hi:'Vishu se contact'},
+  en:"You can email Vishu at vishukatariya6 at gmail dot com, or message him on LinkedIn. His resume is on the main page. Go back and press Download resume.",
+  hi:"Aap Vishu ko vishukatariya6 at gmail dot com par email kar sakte hain, ya LinkedIn par message kar sakte hain. Unka resume main page par hai. Wapas jaakar Download resume dabaiye."}
+};
+var KEYS={exp:['experience','work','job','mizzeniq','kaam'],proj:['project','riva','built','banaya'],skills:['skill','tool','sql','excel','python','tech'],certs:['certif','course','google','badge'],edu:['education','study','degree','college','university','padhai'],hire:['contact','email','hire','resume','reach','linkedin','mail'],intro:['who','about','intro','vishu','tell','batao','kaun']};
+var lang='en',say=document.getElementById('say'),orb=document.getElementById('orb'),box=document.getElementById('topics'),voices=[];
+function loadV(){voices=speechSynthesis.getVoices()}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function pick(){
+  var want=lang==='hi'?['hi-IN','en-IN']:['en-IN','en-GB','en-US'];
+  for(var i=0;i<want.length;i++){var v=voices.find(function(x){return x.lang.replace('_','-')===want[i]});if(v)return v}
+  return voices.find(function(x){return x.lang.indexOf('en')===0})||null;
+}
+function speak(text){
+  say.textContent=text;
+  if(!('speechSynthesis' in window)){return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text),v=pick();
+  if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-IN'}
+  u.rate=.96;u.pitch=1.05;
+  u.onstart=function(){orb.classList.add('talking')};
+  u.onend=u.onerror=function(){orb.classList.remove('talking')};
+  speechSynthesis.speak(u);
+}
+function topic(k){speak(T[k][lang])}
+function draw(){
+  box.innerHTML='';
+  Object.keys(T).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.textContent=T[k].label[lang];
+    b.onclick=function(){topic(k)};box.appendChild(b);
+  });
+}
+function setLang(l){lang=l;document.getElementById('l-en').classList.toggle('on',l==='en');document.getElementById('l-hi').classList.toggle('on',l==='hi');draw()}
+document.getElementById('l-en').onclick=function(){setLang('en')};
+document.getElementById('l-hi').onclick=function(){setLang('hi')};
+document.getElementById('ask').onsubmit=function(e){
+  e.preventDefault();var q=document.getElementById('q').value.toLowerCase(),hit=null;
+  Object.keys(KEYS).forEach(function(k){if(!hit&&KEYS[k].some(function(w){return q.indexOf(w)>-1}))hit=k});
+  if(hit){topic(hit)}else{speak(lang==='hi'?"Mujhe sirf Vishu ke portfolio ke baare mein pata hai. Experience, projects, skills, certificates ya contact ke baare mein puchiye.":"I only know what is on Vishu's portfolio. Ask me about his experience, projects, skills, certificates or how to contact him.")}
+};
+draw();
+</script>
+</body>
+</html>
