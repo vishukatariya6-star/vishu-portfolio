@@ -170,6 +170,14 @@ section h2::before{content:"// 0" counter(sec) "  SYS.ONLINE";display:block;font
 .screen.empty img{display:none}
 .screen.empty em{display:grid}
 .screen.empty::after{content:"";position:absolute;left:0;right:0;height:30%;background:linear-gradient(180deg,transparent,rgba(34,228,255,.25),transparent);animation:scan 3.2s ease-in-out infinite}
+/* project gallery */
+.screen.big{display:block;aspect-ratio:2.1/1;margin-bottom:10px}
+.screen.big img{object-fit:contain;background:#050816}
+.thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.thumbs button{padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#050816;cursor:pointer;aspect-ratio:2/1;opacity:.6;transition:.2s}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button:hover,.thumbs button.on{opacity:1;border-color:var(--cyan);box-shadow:0 0 12px rgba(34,228,255,.35)}
+@media(max-width:560px){.thumbs{grid-template-columns:repeat(4,1fr)}}
 /* mobile nav scroll */
 nav ul{overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}
 nav ul::-webkit-scrollbar{display:none}
@@ -331,7 +339,7 @@ nav .wrap{gap:12px}
       <a class="more" href="#riva">See how it works</a>
     </article>
     <article class="card">
-      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="screens/reporting-automation.jpg" alt="Project screenshot with brand names hidden" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
+      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="images/sales-reporting-automation/1-main.jpg" alt="Project screenshot with brand names hidden" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
       <div class="meta">Apps Script · Google Sheets · Unicommerce</div>
       <h3>Sales Reporting Automation</h3>
       <p>I wrote the requirements and directed AI coding tools to build a script that pulls sales data from marketplaces and Shopify into one sheet. Manual reporting work dropped by about 40%.</p>
@@ -342,7 +350,7 @@ nav .wrap{gap:12px}
       <div class="chips"><span class="chip">Apps Script</span><span class="chip">XLOOKUP</span><span class="chip">Data validation</span></div>
     </article>
     <article class="card">
-      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="screens/sql-analysis.jpg" alt="Project screenshot with brand names hidden" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
+      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="images/ecommerce-sql-analysis/1-main.jpg" alt="Project screenshot with brand names hidden" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
       <div class="meta">SQL (MySQL)</div>
       <h3>E-commerce Store Analysis</h3>
       <p>Designed a database of customers, orders, products, regions and order details. Queries group customers into four spending tiers and find top customers, bestselling products and return rates by category.</p>
@@ -350,19 +358,39 @@ nav .wrap{gap:12px}
       <a class="more" href="https://github.com/vishukatariya6-star/Ecommerce-SQL-Analytics" target="_blank" rel="noopener">View on GitHub</a>
     </article>
     <article class="card">
-      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="screens/sales-dashboard.jpg" alt="Project screenshot with brand names hidden" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
+      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="images/sales-dashboards/1-main.jpg" alt="Project screenshot with brand names hidden" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
       <div class="meta">MS Excel</div>
       <h3>Sales Dashboards</h3>
       <p>Cleaned retail sales data and built Excel dashboards with pivot tables, slicers and KPIs. They show the best states and peak sales months, and compare performance across marketplaces.</p>
       <div class="chips"><span class="chip">Pivot tables</span><span class="chip">Slicers</span><span class="chip">KPIs</span></div>
       <!-- ADD DASHBOARD LINK: <a class="more" href="YOUR_DASHBOARD_LINK" target="_blank" rel="noopener">View dashboard</a> -->
     </article>
-    <article class="card">
-      <div class="meta">Python · NLP</div>
+    <article class="card feature">
+      <div class="gallery" id="rds-gallery">
+        <a class="screen big" id="rds-main" href="images/rumour-detection-system/4-result.jpg" target="_blank" rel="noopener">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <img src="images/rumour-detection-system/4-result.jpg" alt="Rumour Detection System final analysis result" loading="lazy">
+        </a>
+        <div class="thumbs">
+          <button type="button" class="on" data-src="images/rumour-detection-system/4-result.jpg" aria-label="Final analysis result"><img src="images/rumour-detection-system/4-result.jpg" alt="" loading="lazy"></button>
+          <button type="button" data-src="images/rumour-detection-system/1-home.jpg" aria-label="Home screen"><img src="images/rumour-detection-system/1-home.jpg" alt="" loading="lazy"></button>
+          <button type="button" data-src="images/rumour-detection-system/2-headline.jpg" aria-label="Headline input"><img src="images/rumour-detection-system/2-headline.jpg" alt="" loading="lazy"></button>
+          <button type="button" data-src="images/rumour-detection-system/3-article.jpg" aria-label="Article input with voice"><img src="images/rumour-detection-system/3-article.jpg" alt="" loading="lazy"></button>
+          <button type="button" data-src="images/rumour-detection-system/5-explain.jpg" aria-label="Explainable reasoning"><img src="images/rumour-detection-system/5-explain.jpg" alt="" loading="lazy"></button>
+          <button type="button" data-src="images/rumour-detection-system/6-evidence.jpg" aria-label="Trusted evidence matches"><img src="images/rumour-detection-system/6-evidence.jpg" alt="" loading="lazy"></button>
+          <button type="button" data-src="images/rumour-detection-system/7-history.jpg" aria-label="Recent searches chart"><img src="images/rumour-detection-system/7-history.jpg" alt="" loading="lazy"></button>
+        </div>
+      </div>
+      <div class="meta">Python · NLP · Streamlit</div>
       <h3>AI Rumour Detection System</h3>
-      <p>A model that reads a piece of text and flags whether it is likely to be a rumour. It covers data cleaning, text processing, training and evaluation.</p>
-      <div class="chips"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">Machine learning</span></div>
-      <a class="more" href="https://github.com/vishukatariya6-star/Rumour-Detection-system" target="_blank" rel="noopener">View on GitHub</a>
+      <p>A news checker that takes a headline, article text (typed or by voice) or a URL. It matches the claim against trusted publisher RSS feeds, Google News and official sites, then gives a label, an evidence strength score and a plain explanation. A machine learning model adds a second opinion, but the final verdict is evidence-first.</p>
+      <ul>
+        <li>Three input modes: headline, article/text and URL.</li>
+        <li>Shows every source it checked, so users can verify before sharing.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">Machine learning</span><span class="chip">Streamlit</span><span class="chip">RSS</span></div>
+      <a class="more" href="https://rumour-detection-system-mqfan7rdypbutadaccrbcm.streamlit.app/" target="_blank" rel="noopener">Open live app</a>
+      <a class="more" style="margin-left:18px" href="https://github.com/vishukatariya6-star/Rumour-Detection-system" target="_blank" rel="noopener">View on GitHub</a>
     </article>
   </div>
 </div></section>
@@ -562,6 +590,17 @@ t.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)';});})();
       var cd=e.target.closest&&e.target.closest('.card');
       if(cd){var r=cd.getBoundingClientRect();cd.style.setProperty('--mx',(e.clientX-r.left)+'px');cd.style.setProperty('--my',(e.clientY-r.top)+'px')}});
   }else{document.getElementById('glow').style.display='none'}
+})();
+</script>
+<script>
+/* project gallery: click a thumbnail to swap the big image */
+(function(){
+  var main=document.getElementById('rds-main');if(!main)return;
+  var img=main.querySelector('img'),btns=document.querySelectorAll('#rds-gallery .thumbs button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    img.src=b.dataset.src;main.href=b.dataset.src;
+  })});
 })();
 </script>
 </body>
