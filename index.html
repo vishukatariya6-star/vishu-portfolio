@@ -178,6 +178,7 @@ section h2::before{content:"// 0" counter(sec) "  SYS.ONLINE";display:block;font
 .thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs button:hover,.thumbs button.on{opacity:1;border-color:var(--cyan);box-shadow:0 0 12px rgba(34,228,255,.35)}
 @media(max-width:560px){.thumbs{grid-template-columns:repeat(4,1fr)}}
+.demo-pass{display:inline-block;margin-left:18px;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:3px 12px}
 /* mobile nav scroll */
 nav ul{overflow-x:auto;white-space:nowrap;scrollbar-width:none;min-width:0}
 nav ul::-webkit-scrollbar{display:none}
@@ -331,6 +332,21 @@ nav .wrap{gap:12px}
   <h2>Projects</h2>
   <p class="sub">Reporting, analytics and AI projects. Each one solves a clear problem.</p>
   <div class="grid g2">
+    <article class="card feature">
+      <div class="screen"><span class="dots"><i></i><i></i><i></i></span><img src="images/ad-performance-dashboard/1-main.jpg" alt="Ad Performance Dashboard demo with dummy data" loading="lazy" onerror="this.parentNode.classList.add('empty')"><em>SCREENSHOT COMING SOON</em></div>
+      <div class="meta">Google Sheets · Apps Script · Ad analytics</div>
+      <h3>Ad Performance Dashboard</h3>
+      <p>A live dashboard that shows which ads waste spend and which are worth scaling. It reads ad data automatically and suggests kill, scale or keep for each ad, so the team can act on spend decisions faster.</p>
+      <ul>
+        <li>Separates performing and non-performing ads in one view.</li>
+        <li>Updates automatically, with no manual reporting.</li>
+        <li>The demo uses dummy data only.</li>
+      </ul>
+      <div class="chips"><span class="chip">Google Sheets</span><span class="chip">Apps Script</span><span class="chip">Automation</span><span class="chip">Ad spend analysis</span></div>
+      <a class="more" href="https://script.google.com/macros/s/AKfycbw2FKJQxP7oB8siXrBHmTPWb7iExVCX8k9PvjT7Na_uHtuj4BkYqJ39fLRGWtF9LLhR/exec" target="_blank" rel="noopener">Open live demo</a>
+      <span class="demo-pass">Demo password: 0000</span>
+      <!-- ADD GITHUB LINK: <a class="more" style="margin-left:18px" href="YOUR_GITHUB_LINK" target="_blank" rel="noopener">View on GitHub</a> -->
+    </article>
     <article class="card feature">
       <div class="meta">Python · Voice AI</div>
       <h3>Riva, Hinglish voice assistant</h3>
