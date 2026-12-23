@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vishukatariya6-star.github.io/vishu-portfolio/sitemap.xml
