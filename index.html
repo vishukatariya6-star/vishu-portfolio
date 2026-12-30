@@ -264,6 +264,21 @@ nav .wrap{gap:12px}
   nav ul{flex-wrap:wrap;justify-content:center;white-space:normal;overflow:visible;gap:6px 16px}
   section{scroll-margin-top:70px}
 }
+.hero{overflow:clip}
+.photo-wrap{position:relative;padding:34px 0}
+.orbit{position:absolute;left:50%;top:50%;width:min(450px,84vw);aspect-ratio:1;margin:calc(min(450px,84vw)/-2) 0 0 calc(min(450px,84vw)/-2);border:1px dashed rgba(34,228,255,.35);border-radius:50%;animation:orb 22s linear infinite;pointer-events:none}
+.orbit.o2{animation-direction:reverse;animation-duration:30s;border-color:rgba(255,61,240,.3);rotate:90deg}
+.orbit s{position:absolute;left:50%;top:0;translate:-50% -50%;text-decoration:none;font:700 11px ui-monospace,monospace;color:var(--cyan);background:var(--bg);border:1px solid var(--cyan);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.orbit s+s{top:100%}
+@keyframes orb{to{transform:rotate(360deg)}}
+.pipe{display:flex;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.pipe b{border:1px solid var(--cyan);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--cyan)}
+.pipe i{flex:1;min-width:16px;height:2px;background:repeating-linear-gradient(90deg,var(--violet) 0 6px,transparent 6px 14px);animation:flow .7s linear infinite}
+@keyframes flow{to{background-position:14px 0}}
+.term{margin-bottom:34px}
+.term pre{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:6.6em;color:#9dffcf}
+.bars{display:flex;align-items:flex-end;gap:10px;height:80px;margin-top:12px}
+.bars u{flex:1;height:4px;background:linear-gradient(var(--cyan),var(--violet));border-radius:4px 4px 0 0;transition:height .8s}
 </style>
 </head>
 <body>
@@ -343,7 +358,7 @@ nav .wrap{gap:12px}
     <div class="tag"><i></i>Open to Data and MIS Analyst roles</div>
     <h1><span class="glitch" data-text="Vishu Katariya">Vishu Katariya</span><br><span>Data Associate</span></h1>
     <p class="typed" aria-hidden="true"><span id="type"></span><span class="cur"></span></p>
-    <p class="lead">I turn messy sales data into clean dashboards and automated reports for online brands. SQL, Power BI, Excel, Google Apps Script and Python.</p>
+    <p class="lead">Data analyst who turns messy business data into dashboards, automated reporting and clear decisions. SQL, Power BI, Excel, Google Apps Script and Python.</p>
     <div class="btns">
       <a class="btn fill" href="Vishu_Katariya_Resume.pdf" download>Download resume</a>
       <a class="btn" href="#projects">View projects</a>
@@ -352,6 +367,7 @@ nav .wrap{gap:12px}
     </div>
   </div>
   <div class="photo-wrap">
+    <div class="orbit o1" aria-hidden="true"><s>SQL</s><s>Power BI</s></div><div class="orbit o2" aria-hidden="true"><s>Python</s><s>Excel</s></div>
     <div class="photo" id="tilt">
       <div class="inner"><img src="vishu.jpg" alt="Photo of Vishu Katariya" width="640" height="640"></div>
       <a class="talk tagline" href="riva.html"><i></i>Talk to Riva</a>
@@ -362,10 +378,10 @@ nav .wrap{gap:12px}
 <main>
 <section id="about"><div class="wrap">
   <h2>About me</h2>
-  <p class="sub">I'm a Data Associate at MizzenIQ, a data and growth consulting firm in Delhi. I handle daily sales reporting for online brands, from raw data to the final dashboard.</p>
+  <p class="sub">I'm a Data Associate at MizzenIQ, a data and growth consulting firm in Delhi. I handle client reporting end to end, from raw data to the dashboard leadership uses.</p>
   <div class="stats">
     <div class="stat"><b>8+</b><span>months at MizzenIQ</span></div>
-    <div class="stat"><b>3-4</b><span>e-commerce brands reported on daily</span></div>
+    <div class="stat"><b>3-4</b><span>client accounts reported on daily</span></div>
     <div class="stat"><b>95%+</b><span>reporting accuracy</span></div>
     <div class="stat"><b>~40%</b><span>less manual reporting work</span></div>
   </div>
@@ -377,15 +393,21 @@ nav .wrap{gap:12px}
 
 <section id="experience"><div class="wrap">
   <h2>Experience</h2>
-  <p class="sub">Daily sales reporting for e-commerce brands across marketplaces, Shopify and brand websites.</p>
+  <p class="sub">Client reporting at a consulting firm: reconciliation, root-cause analysis, KPI dashboards and automation.</p>
+  <div class="pipe" aria-label="Reporting pipeline"><b>Sources</b><i></i><b>Cleaning</b><i></i><b>SQL</b><i></i><b>Dashboard</b><i></i><b>Decision</b></div>
+  <div class="term card" aria-hidden="true">
+    <div class="meta">LIVE DEMO · DUMMY DATA</div>
+    <pre id="code"></pre>
+    <div class="bars"><u></u><u></u><u></u><u></u><u></u></div>
+  </div>
   <div class="timeline">
     <div class="tl">
       <h3>Data Associate, MizzenIQ</h3>
       <div class="meta">Oct 2026 to present · Delhi (Hybrid)</div>
       <ul>
-        <li>Handle daily sales reporting and dashboards for 3-4 e-commerce brands, from collecting raw data to the final report.</li>
-        <li>Built one brand's sales dashboards from scratch. Leadership uses them to decide the next day's sales plan.</li>
-        <li>Main contact for that brand's data across marketplaces, Shopify and its website. When numbers did not match, I found the cause and suggested a fix. Reporting accuracy stayed above 95%.</li>
+        <li>Own daily MIS reporting and dashboards for 3-4 client accounts (e-commerce), from raw data to final report.</li>
+        <li>Primary data contact for a client: reconciled multiple sources, found root causes of mismatches and proposed fixes, with accuracy above 95%.</li>
+        <li>Built that client's KPI dashboards from scratch. Leadership uses them to plan the next day.</li>
         <li>Track shipping, dispatch and cancellation records for the daily report, and trained new joiners on the reporting tools.</li>
       </ul>
     </div>
@@ -705,6 +727,23 @@ document.querySelectorAll('.gallery').forEach(function(g){
     img.src=b.dataset.src;main.href=b.dataset.src;
   })});
 });
+</script>
+<script>
+/* typed query demo (dummy data) */
+(function(){
+  var el=document.getElementById('code'),bars=document.querySelectorAll('.bars u');
+  var Q=[["SELECT region, SUM(revenue)\nFROM sales\nGROUP BY region\nORDER BY 2 DESC;",[90,72,55,40,28]],
+         ["=XLOOKUP(A2, Orders!A:A,\n  Orders!D:D, \"Missing\")",[60,85,45,70,35]],
+         ["SELECT month,\n  SUM(SUM(revenue)) OVER (ORDER BY month)\nFROM sales GROUP BY month;",[25,40,58,76,95]]];
+  function show(i){bars.forEach(function(b,k){b.style.height=Q[i][1][k]+'%'})}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=Q[0][0];show(0);return}
+  var i=0,c=0;
+  (function type(){
+    var t=Q[i][0];el.textContent=t.slice(0,++c);
+    if(c<t.length)return setTimeout(type,35);
+    show(i);setTimeout(function(){i=(i+1)%Q.length;c=0;type()},3000);
+  })();
+})();
 </script>
 </body>
 </html>
